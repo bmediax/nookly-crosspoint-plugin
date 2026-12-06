@@ -1,0 +1,36 @@
+{
+  "title": "Nookly",
+  "description": "Link your Nookly account to browse and download your EPUBs.",
+  "token": { "file": "token.json", "path": "access_token" },
+  "auth": {
+    "type": "device_code",
+    "request": {
+      "url": "https://nookly.app/api/crossink/pair",
+      "method": "POST"
+    },
+    "poll": {
+      "url": "https://nookly.app/api/crossink/token",
+      "method": "POST",
+      "headers": { "Content-Type": "application/json" },
+      "body": "{\"device_code\":\"{device_code}\"}"
+    }
+  },
+  "browse": {
+    "url": "https://nookly.app/api/crossink/catalog?format=json&page={page}&limit={limit}&view=library",
+    "headers": { "Authorization": "Bearer {token}" },
+    "page_size": 8,
+    "items": "books",
+    "fields": { "title": "title", "author": "author", "id": "id", "url": "url" },
+    "search": { "url": "https://nookly.app/api/crossink/catalog?format=json&page={page}&limit={limit}&view=library&q={query}" },
+    "lists": [
+      { "title": "All Books", "url": "https://nookly.app/api/crossink/catalog?format=json&page={page}&limit={limit}&view=library" },
+      { "title": "Recently Added", "url": "https://nookly.app/api/crossink/catalog?format=json&page={page}&limit={limit}&view=recent" }
+    ]
+  },
+  "download": {
+    "url": "{url}",
+    "headers": { "Authorization": "Bearer {token}" },
+    "dest_dir": "/Books/Nookly",
+    "filename": "{id}.epub"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "nookly",
+  "title": "Nookly",
+  "description": "Requires Nookly sign-in. Link your reader to browse your own library and download EPUBs over Wi-Fi.",
+  "author": "Nookly",
+  "version": "1.1.0",
+  "files": ["manifest.json", "device.json"]
+}
